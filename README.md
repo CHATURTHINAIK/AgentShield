@@ -23,56 +23,32 @@ AgentShield operates as an intermediate security broker between the user prompt 
 
 ```mermaid
 flowchart TD
-    %% Styling definitions
-    classDef user fill:#e1f5fe,stroke:#039be5,stroke-width:2px,color:#01579b;
-    classDef agent fill:#ede7f6,stroke:#5e35b1,stroke-width:2px,color:#311b92;
-    classDef mcp fill:#fff3e0,stroke:#fb8c00,stroke-width:2px,color:#e65100;
-    classDef output fill:#e8f5e9,stroke:#43a047,stroke-width:2px,color:#1b5e20;
-    classDef decis fill:#fce4ec,stroke:#d81b60,stroke-width:2px,color:#4a148c;
 
-    %% Nodes
-    User([User Prompt]) -->|Raw Input String| Orchestrator
-    
-    subgraph AgentShield["AgentShield Security Boundary"]
-        Orchestrator{{"Orchestrator Agent<br/>(Execution Loop & Context)"}}
-        
-        %% Step 1: Classification
-        Orchestrator -->|Pass Raw Prompt| Classifier["Classification Agent<br/>(Gemini API / Offline Heuristics)"]
-        Classifier -->|Structured Category & Confidence| Orchestrator
-        
-        %% Step 2: Risk Evaluation
-        Orchestrator -->|Category & Confidence| Risk["Risk Assessment Agent<br/>(5x5 Likelihood/Impact Matrix)"]
-        Risk -->|Risk Level & Score (1-25)| Orchestrator
-        
-        %% Decision Check
-        Orchestrator --> RiskCheck{{"Is Risk Level<br/>High or Critical?"}}
-        
-        %% Step 3: MCP Query
-        RiskCheck -->|Yes| MCPClient["MCP Client Module<br/>(skills/mcp_client.py)"]
-        RiskCheck -->|No| Mitigation["Mitigation Agent<br/>(generate_mitigation_skill)"]
-        
-        %% MCP Server Interaction
-        subgraph MCPSystem["Model Context Protocol"]
-            MCPClient -->|SSE/JSON-RPC Request| MCPServer[("Google Developer Knowledge<br/>MCP Server")]
-            MCPServer -->|Security Best Practices & Refs| MCPClient
-        end
-        
-        %% Mitigation Enrichment
-        MCPClient -->|Enriched Safety Guidance| Mitigation
-        Mitigation -->|Mitigation Plan & Sources| Orchestrator
-        
-        %% Step 4: Final Report
-        Orchestrator -->|All Aggregated Context| Report["Report Agent<br/>(build_markdown_report)"]
-    end
-    
-    Report -->|Formatted Markdown & JSON Data| FinalReport([Security Audit Report])
-    
-    %% Class Assignments
-    class User user;
-    class Orchestrator,Classifier,Risk,Mitigation,Report agent;
-    class MCPClient,MCPServer mcp;
-    class RiskCheck decis;
-    class FinalReport output;
+    User[User Prompt]
+    Orchestrator[Orchestrator Agent]
+
+    Classification[Threat Classification Agent]
+    Risk[Risk Assessment Agent]
+    Decision{High or Critical Risk?}
+
+    MCP[Google Developer Knowledge MCP]
+
+    Mitigation[Mitigation Agent]
+    Report[Report Agent]
+    Output[Security Audit Report]
+
+    User --> Orchestrator
+    Orchestrator --> Classification
+    Classification --> Risk
+    Risk --> Decision
+
+    Decision -- Yes --> MCP
+    MCP --> Mitigation
+
+    Decision -- No --> Mitigation
+
+    Mitigation --> Report
+    Report --> Output
 ```
 
 ---
