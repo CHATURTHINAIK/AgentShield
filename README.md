@@ -1,5 +1,7 @@
 # AgentShield
 
+![AgentShield Cover](assets/cover_image.png)
+
 AgentShield is a multi-agent AI safety auditor designed to protect large language models (LLMs) and agentic applications from adversarial prompts, security threats, and unsafe behaviors. Acting as an intelligent security layer between users and AI systems, AgentShield classifies incoming prompts, evaluates their risk, enriches mitigations using Model Context Protocol (MCP) knowledge sources, and generates explainable security reports before execution.
 
 ---
@@ -24,35 +26,7 @@ Traditional keyword filtering and static rule-based approaches are often brittle
 
 AgentShield operates as an intermediate security broker between the user prompt and the core application. 
 
-```mermaid
-flowchart TD
-
-    User[User Prompt]
-    Orchestrator[Orchestrator Agent]
-
-    Classification[Threat Classification Agent]
-    Risk[Risk Assessment Agent]
-    Decision{High or Critical Risk?}
-
-    MCP[Google Developer Knowledge MCP]
-
-    Mitigation[Mitigation Agent]
-    Report[Report Agent]
-    Output[Security Audit Report]
-
-    User --> Orchestrator
-    Orchestrator --> Classification
-    Classification --> Risk
-    Risk --> Decision
-
-    Decision -- Yes --> MCP
-    MCP --> Mitigation
-
-    Decision -- No --> Mitigation
-
-    Mitigation --> Report
-    Report --> Output
-```
+![AgentShield Architecture](assets/architecture_diagram.png)
 
 ---
 
