@@ -183,11 +183,8 @@ with tab1:
                 st.markdown("---")
                 
                 col_left, col_right = st.columns([1, 1])
+                
                 with col_left:
-                    st.markdown("### Specific Defensive Mitigations")
-                    for mit in mitigations.get("mitigations", []):
-                        st.markdown(f"- 🛡️ {mit}")
-                        
                     st.markdown("### Audit Details")
                     st.write("**Likelihood Score:**", risk.get("likelihood", 1))
                     st.write("**Impact Score:**", risk.get("impact", 1))
